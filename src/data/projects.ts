@@ -120,4 +120,32 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "momentum",
+    name: "Momentum",
+    summary:
+      "A personal project manager built to fight procrastination — AI task breakdown, focus sessions, and streak/health tracking that makes a stalling project visible before it's abandoned. Runs fully in a heuristic demo mode, no API keys required.",
+    description:
+      "Momentum starts from a specific claim: procrastination is usually a response to a task being vague or big, not a lack of motivation, so the core loop is built to shrink the gap between 'I have a project' and 'I know what to do right now.' Adding a vague task ('write my thesis') and asking for a breakdown calls Fable 5 with a constrained prompt (fixed action count, concrete-verb requirement, required time estimate) and defensively parses the response — extracting the JSON array even through prose or code fences, dropping individually malformed entries rather than failing the whole batch. Without ANTHROPIC_API_KEY configured, or if the live call throws or returns something unparseable, it falls back to a deterministic heuristic split instead of erroring out, so the entire app — including its core differentiator — is fully demoable with zero keys. XP, streak, and per-project 'health' (which visibly decays after two weeks of inactivity) are all derived from task and focus-session history at read time rather than stored as separate counters, so there's nothing to drift out of sync. Built with a planning-first process: a PRD, roadmap, backlog with prioritized user stories, and a risk register were written before any feature code, then one feature landed per commit in dependency order, closing with an honest retrospective. One thing that almost shipped wrong: an isAiGenerated flag from the first schema commit was on track to conflate 'the breakdown feature made this' with 'Fable 5 specifically (not the heuristic) made this' — caught mid-build and split into a dedicated breakdownSource column so the UI can honestly label which mode produced a given result. Separately, Prisma 7's requirement for an explicit driver adapter (new PrismaClient() with no arguments no longer compiles) surfaced immediately via typecheck rather than at runtime. Covered by 18 Vitest unit tests on the derived XP/streak/health logic and the AI-response parsing/heuristic fallback — the two places most exposed to a silent logic bug or a misbehaving model response.",
+    tech: ["TypeScript", "Next.js", "Prisma", "SQLite", "Tailwind CSS", "Claude API", "Vitest"],
+    github: "https://github.com/yasirh567-stack/Momentum",
+    coverImage: {
+      src: "/projects/momentum/cover.png",
+      alt: "Momentum dashboard showing a day streak, total XP, a next-actions list, and two active projects with health status",
+    },
+    images: [
+      {
+        src: "/projects/momentum/cover.png",
+        alt: "Momentum dashboard showing a day streak, total XP, a next-actions list, and two active projects with health status",
+      },
+      {
+        src: "/projects/momentum/screenshot-1.png",
+        alt: "Momentum task broken down by the heuristic fallback into four concrete, time-estimated next actions",
+      },
+      {
+        src: "/projects/momentum/screenshot-2.png",
+        alt: "Momentum focus session timer counting down 15:00 on a specific task",
+      },
+    ],
+  },
 ];
