@@ -7,6 +7,19 @@ import type { ExperienceEntry } from "./types";
  */
 export const experience: ExperienceEntry[] = [
   {
+    company: "RANCON Automotive Manufacturing",
+    title: "Manufacturing Data Analyst Intern",
+    startDate: "Jun 2026",
+    endDate: "Aug 2026",
+    location: "Dhaka, Bangladesh",
+    bullets: [
+      "Analyzed production and quality control data covering about 60 premium cars and the locally assembled Mitsubishi Xpander (100+ units sold a month) with Python, SQL, pandas, and NumPy to identify defect patterns and process inefficiencies.",
+      "Built machine learning classification models (Random Forest, scikit-learn) to predict potential assembly defects from historical manufacturing and inspection data.",
+      "Performed exploratory data analysis, statistical testing, and feature engineering to identify the manufacturing variables most associated with vehicle quality issues.",
+      "Automated data preprocessing workflows and built interactive Power BI dashboards tracking defect rates, production quality trends, and model performance.",
+    ],
+  },
+  {
     company: "Spectrum",
     title: "Software Engineer Intern",
     startDate: "May 2025",

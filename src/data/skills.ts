@@ -42,6 +42,7 @@ export const skills: SkillGroup[] = [
       { name: "Docker", icon: "docker" },
       { name: "Linux", icon: "linux" },
       { name: "Jira", icon: "jira" },
+      { name: "Power BI" },
       { name: "Pytest", icon: "pytest" },
       { name: "Playwright" },
     ],
